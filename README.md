@@ -1,8 +1,8 @@
 # Twin Lantern Cove
 
-[![Bounty](https://make.fun/badge/bounty/best-spot-the-difference-game-20261215-0400)](https://make.fun)
-[![Rank](https://make.fun/badge/rank/best-spot-the-difference-game-20261215-0400)](https://make.fun)
-[![Reward](https://make.fun/badge/reward/best-spot-the-difference-game-20261215-0400)](https://make.fun)
+[![bounty](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
 
 A polished, atmospheric spot-the-difference puzzle game built with Canvas 2D and Node 22 for make.fun.
 
