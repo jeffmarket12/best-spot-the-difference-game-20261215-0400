@@ -26,8 +26,10 @@ export function drawGame(ctx, state, W, H) {
     ctx.fillText('TWIN LANTERN COVE', W/2, H/2 - 50);
     ctx.fillStyle = '#fff'; ctx.font = '30px sans-serif';
     ctx.fillText('Spot the differences between the twins!', W/2, H/2);
-    ctx.fillStyle = '#2563eb'; ctx.fillRect(W/2-100, H/2+60, 200, 60);
-    ctx.fillStyle = '#fff'; ctx.fillText('START GAME', W/2, H/2+100);
+    ctx.font = '20px sans-serif'; ctx.fillStyle = '#94a3b8';
+    ctx.fillText('3 levels - 5/7/10 differences', W/2, H/2 + 35);
+    ctx.fillStyle = '#2563eb'; ctx.fillRect(W/2-100, H/2+70, 200, 60);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('START GAME', W/2, H/2+110);
     return;
   }
 
@@ -52,6 +54,7 @@ function drawMarker(ctx, p, d) {
   const x = p.x + d.x * p.w, y = p.y + d.y * p.h;
   ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.arc(x, y, 25, 0, Math.PI*2); ctx.stroke();
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 30px sans-serif'; ctx.fillText('✓', x-10, y+10);
   ctx.restore();
 }
@@ -77,10 +80,15 @@ function drawHUD(ctx, s, W) {
   ctx.fillRect(500, 30, 300 * (s.time/s.maxTime), 25);
   ctx.fillStyle = '#fff'; ctx.fillText(`${Math.ceil(s.time)}s`, 820, 50);
   // Score
-  ctx.fillStyle = '#fff'; ctx.fillText(`SCORE ${s.score}`, 950, 50);
+  ctx.fillStyle = '#fff'; ctx.fillText(`SCORE ${s.score}`, 880, 50);
+  // Streak Indicator
+  if (s.streak >= 2) {
+    ctx.fillStyle = '#f97316'; ctx.font = 'bold 20px sans-serif';
+    ctx.fillText(`🔥 x${s.streak}`, 880, 25);
+  }
   // Hint
   ctx.fillStyle = '#d97706'; ctx.fillRect(HINT_RECT.x, HINT_RECT.y, HINT_RECT.w, HINT_RECT.h);
-  ctx.fillStyle = '#fff'; ctx.fillText('HINT', HINT_RECT.x + 35, HINT_RECT.y + 28);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('HINT', HINT_RECT.x + 35, HINT_RECT.y + 28);
 }
 
 function drawWin(ctx, s, W, H) {
